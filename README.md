@@ -2,7 +2,7 @@
 
 A simple, lightweight web utility project.
 
-**🌐 Live Site:** [Coaching Center Demo]([https://your-link.pages.dev](https://coaching-center-demo.pages.dev/))
+**🌐 Live Site:** [Coaching Center Demo](https://coaching-center-demo.pages.dev/)
 
 ---
 
