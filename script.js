@@ -1,67 +1,59 @@
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-    const targetId = this.getAttribute("href");
-    const target = document.querySelector(targetId);
+const toast = document.getElementById("toast");
+let toastTimer;
 
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const targetId = link.getAttribute("href");
+    if (targetId.length < 2) return;
+    const target = document.querySelector(targetId);
     if (target) {
+      e.preventDefault();
       target.scrollIntoView({ behavior: "smooth" });
     }
   });
 });
 
-
 // WhatsApp form submit handler
-const contactForm = document.querySelector(".contact form");
+const contactForm = document.querySelector(".contact-form");
 
 if (contactForm) {
-  contactForm.addEventListener("submit", function (e) {
+  contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const name = contactForm.querySelector('input[type="text"]').value;
-    const phone = contactForm.querySelector('input[type="tel"]').value;
-    const email = contactForm.querySelector('input[type="email"]').value;
-    const message = contactForm.querySelector("textarea").value;
+    const name = contactForm.querySelector("#name").value.trim();
+    const phone = contactForm.querySelector("#phone").value.trim();
+    const email = contactForm.querySelector("#email").value.trim();
+    const message = contactForm.querySelector("#message").value.trim();
 
-    const whatsappNumber = "918888888888"; // <-- your number
+    const whatsappNumber = "918888888888"; // ← your number
 
     const text = encodeURIComponent(
       `Hello Ace Coaching Center,\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message}`
     );
 
-    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${text}`;
-
-    // open in new tab
-    window.open(whatsappURL, "_blank");
-
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank", "noopener");
     contactForm.reset();
+    showToast("Thanks! Opening WhatsApp to send your inquiry…");
   });
 }
 
-
-// Course buttons click effect
-document.querySelectorAll(".course-card button").forEach(btn => {
-  btn.addEventListener("click", function () {
-    alert("Course details coming soon!\n( Demo website )");
+// Course buttons
+document.querySelectorAll(".course-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const course = btn.dataset.course || "This course";
+    showToast(`${course}: full details coming soon. Call us to enroll today!`);
   });
 });
 
-
-// Simple scroll animation (fade-in)
-const sections = document.querySelectorAll("section");
-
-const revealOnScroll = () => {
-  const windowHeight = window.innerHeight;
-
-  sections.forEach(section => {
-    const sectionTop = section.getBoundingClientRect().top;
-
-    if (sectionTop < windowHeight - 100) {
-      section.classList.add("show");
-    }
-  });
-};
-
-window.addEventListener("scroll", revealOnScroll);
-revealOnScroll(); // run once on load
+// Footer year
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

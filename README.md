@@ -21,3 +21,11 @@ A simple, lightweight web utility project.
 
 ## 📜 License
 MIT License
+
+---
+
+## 🔄 Redesign
+
+- Modern education-focused UI with hero stats and course cards
+- Why-us grid, testimonials, and a WhatsApp contact form with toast feedback
+- Fully responsive layout and smoother navigation
